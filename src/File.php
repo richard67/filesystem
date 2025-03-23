@@ -124,7 +124,7 @@ class File
             $stream = Stream::getStream();
 
             if (!$stream->copy($src, $dest, null, false)) {
-                throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, $src, $dest, $stream->getError()));
+                throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, Path::removeRoot($src), Path::removeRoot($dest), $stream->getError()));
             }
 
             self::invalidateFileCache($dest);
@@ -133,7 +133,7 @@ class File
         }
 
         if (!@ copy($src, $dest)) {
-            throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, $src, $dest, 'Copy failed'));
+            throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, Path::removeRoot($src), Path::removeRoot($dest), 'Copy failed'));
         }
 
         self::invalidateFileCache($dest);
@@ -298,7 +298,7 @@ class File
             $stream = Stream::getStream();
 
             if (!$stream->upload($src, $dest, null, false)) {
-                throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, $src, $dest, $stream->getError()));
+                throw new FilesystemException(sprintf('%1$s(%2$s, %3$s): %4$s', __METHOD__, Path::removeRoot($src), Path::removeRoot($dest), $stream->getError()));
             }
 
             self::invalidateFileCache($dest);
